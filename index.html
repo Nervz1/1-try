@@ -5,11 +5,11 @@
   ============================================================
   檔案結構：
     index.html      ← 本檔，內容都在這裡改
-    css/style.css   ← 樣式
+    css/style.css   ← 樣式（顏色、字體都在最上面的 :root）
     js/main.js      ← 捲動切換圖表（一般不需要修改）
 
   頁面骨架：
-    ① Hero｜Hook
+    ① Hero｜Hook：赴日 vs 赴台年增率
     ② 背景｜Setting
     ③ Q1 描述現況：年增率
     ④ Q2 比較差異：人數規模
@@ -17,7 +17,7 @@
     ⑥ 結論｜Next Steps
     ⑦ 資料來源與方法
 
-  還要自己補的地方標了「✏️」。
+  配色規則：日本＝粉紅、台灣＝藍，和 Flourish 圖表一致。
   ============================================================
 -->
 <html lang="zh-Hant-TW">
@@ -26,19 +26,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>台灣與日本的東南亞移工｜網頁資料敘事</title>
   <meta name="description" content="比較東南亞移工在台灣與日本的人數與成長速度：日本人數較多、成長也較快，越南移工過半選擇日本。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ============================================================
-       ① Hero｜Hook：最有衝擊力的數字
+       ① Hero｜Hook：兩個年增率並排，長條長度就是數字比例
        ============================================================ -->
   <header class="hero">
-    <p class="hero-kicker">視覺設計期末專題｜台灣與日本的東南亞移工</p>
-    <p class="hero-number">+34.55%</p>
-    <h1 class="hero-title">印尼移工赴日一年增加三成以上，赴台不到一成</h1>
-    <p class="hero-sub">同樣需要外籍勞動力，為什麼東南亞移工越來越往日本去？</p>
-    <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
+    <div class="masthead">
+      <span>視覺設計期末專題</span>
+      <span>資料敘事 · 2026</span>
+    </div>
+
+    <div class="hero-body">
+      <p class="hero-kicker">台灣與日本的東南亞移工</p>
+      <h1 class="hero-title"><span>印尼移工赴日</span><span>一年增加三成以上，</span><span>赴台不到一成</span></h1>
+
+      <dl class="hero-compare" aria-label="印尼移工 2024→2025 年增率">
+        <div class="hc hc--jp">
+          <dt>赴日本</dt>
+          <dd><span class="hc-num">+34.55%</span><span class="hc-bar" style="--v: 1"></span></dd>
+        </div>
+        <div class="hc hc--tw">
+          <dt>赴台灣</dt>
+          <dd><span class="hc-num">+7.82%</span><span class="hc-bar" style="--v: 0.226"></span></dd>
+        </div>
+      </dl>
+
+      <p class="hero-sub">同樣需要外籍勞動力，為什麼東南亞移工越來越往日本去？</p>
+      <a class="scroll-cue" href="#setting">往下閱讀</a>
+    </div>
   </header>
 
   <main>
@@ -47,11 +68,21 @@
          ② 背景｜Setting
          ============================================================ -->
     <section class="block" id="setting">
-      <div class="block-inner">
-        <p class="label">背景</p>
-        <h2>台灣與日本，正在爭取同一群東南亞勞動力</h2>
-        <p>少子化與高齡化讓台灣和日本都依賴外籍勞動力，而兩地的移工主要都來自印尼、菲律賓、泰國、越南四國。</p>
-        <p>本專題比較這四國移工在 2024 與 2025 年的人數與成長速度，並以越南為例，看出國工作的人選擇了哪裡。</p>
+      <div class="block-inner block-inner--split">
+        <div class="block-head">
+          <p class="label">背景</p>
+          <h2>台灣與日本，正在爭取同一群東南亞勞動力</h2>
+        </div>
+        <div class="block-body">
+          <p class="lede">少子化與高齡化讓台灣和日本都依賴外籍勞動力，而兩地的移工主要都來自四個國家：</p>
+          <ul class="countries" aria-label="本專題比較的四個國家">
+            <li style="--c: #f54e8b">越南</li>
+            <li style="--c: #9852d9">印尼</li>
+            <li style="--c: #2197ff">菲律賓</li>
+            <li style="--c: #135ae1">泰國</li>
+          </ul>
+          <p>本專題比較這四國移工在 2024 與 2025 年的人數與成長速度，並以越南為例，看出國工作的人選擇了哪裡。</p>
+        </div>
       </div>
     </section>
 
@@ -65,16 +96,16 @@
 
         <!-- 進度指示：可點擊跳轉 -->
         <nav class="progress" aria-label="故事進度">
-          <button class="progress-dot is-active" type="button" data-target="0">Q1 現況</button>
-          <button class="progress-dot" type="button" data-target="1">Q2 差異</button>
-          <button class="progress-dot" type="button" data-target="2">Q3 關係</button>
+          <button class="progress-dot is-active" type="button" data-target="0"><span>01</span>現況</button>
+          <button class="progress-dot" type="button" data-target="1"><span>02</span>差異</button>
+          <button class="progress-dot" type="button" data-target="2"><span>03</span>去向</button>
         </nav>
 
         <div class="graphic-stack">
 
           <!-- 圖表 Q1：年增率點圖（Flourish） -->
           <figure class="chart-slot is-active" data-slot="0">
-            <figcaption class="chart-kicker">Q1｜描述現況</figcaption>
+            <figcaption class="chart-kicker">2024→2025 年增率，依國籍</figcaption>
             <div class="chart-frame">
               <iframe
                 src="https://flo.uri.sh/visualisation/31196143/embed"
@@ -90,7 +121,7 @@
 
           <!-- 圖表 Q2：受僱人數圖形圖（Flourish） -->
           <figure class="chart-slot" data-slot="1">
-            <figcaption class="chart-kicker">Q2｜比較差異</figcaption>
+            <figcaption class="chart-kicker">2025 年移工人數，一點＝一萬人</figcaption>
             <!-- 圖形圖較高，若下方被裁切，可把 3 / 4 改成 2 / 3 -->
             <div class="chart-frame" style="--ratio: 3 / 4">
               <iframe
@@ -107,8 +138,8 @@
 
           <!-- 圖表 Q3：越南出境地圖（Flourish） -->
           <figure class="chart-slot" data-slot="2">
-            <figcaption class="chart-kicker">Q3｜趨勢或關係</figcaption>
-            <div class="chart-frame">
+            <figcaption class="chart-kicker">2024 上半年越南出國工作目的地</figcaption>
+            <div class="chart-frame chart-frame--dark">
               <iframe
                 src="https://flo.uri.sh/visualisation/31196313/embed"
                 title="Q3 圖表：2024 上半年越南出境工作目的地分布地圖"
@@ -130,9 +161,9 @@
         <!-- ③ Q1：年增率 -->
         <article class="step" data-step="0">
           <div class="step-card">
-            <p class="label">Q1｜描述現況</p>
-            <h2>四國中有三國，在日本成長得比台灣快</h2>
-            <p>比較 2024 到 2025 年，東南亞四國移工在台灣與日本各自的年增率。差距最大的是印尼：在日本一年增加 34.55%，在台灣只增加 7.82%。</p>
+            <p class="step-index">01 <span>描述現況</span></p>
+            <h2><span class="phrase">四國中有三國，</span><span class="phrase">在<em class="jp">日本</em>成長得比<em class="tw">台灣</em>快</span></h2>
+            <p>比較 2024 到 2025 年，東南亞四國移工在台灣與日本各自的年增率。差距最大的是印尼：在日本一年增加 <b class="jp">34.55%</b>，在台灣只增加 <b class="tw">7.82%</b>。</p>
             <p>菲律賓是唯一的例外，在台灣成長 8.42%，比日本的 6.23% 快；泰國移工在台灣甚至減少了 2.64%。</p>
             <p class="transition">成長得快，代表人數也比較多嗎？</p>
           </div>
@@ -141,9 +172,9 @@
         <!-- ④ Q2：人數規模 -->
         <article class="step" data-step="1">
           <div class="step-card">
-            <p class="label">Q2｜比較差異</p>
+            <p class="step-index">02 <span>比較差異</span></p>
             <h2>日本的東南亞移工，比台灣多出約 37 萬人</h2>
-            <p>2025 年，四國移工在日本約 113.6 萬人，在台灣約 76.6 萬人。差距主要來自越南：在日本有 60.6 萬人，是台灣 23.3 萬人的 2.6 倍。</p>
+            <p>2025 年，四國移工在日本約 <b class="jp">113.6 萬人</b>，在台灣約 <b class="tw">76.6 萬人</b>。差距主要來自越南：在日本有 60.6 萬人，是台灣 23.3 萬人的 2.6 倍。</p>
             <p>不過印尼和泰國移工，反而是台灣比日本多。</p>
             <p class="transition">越南人出國工作時，又是怎麼選擇目的地的？</p>
           </div>
@@ -152,9 +183,16 @@
         <!-- ⑤ Q3：越南出境 -->
         <article class="step" data-step="2">
           <div class="step-card">
-            <p class="label">Q3｜趨勢或關係</p>
+            <p class="step-index">03 <span>趨勢或關係</span></p>
             <h2>過半越南移工選擇日本，人數是赴台的 1.46 倍</h2>
-            <p>2024 年上半年，越南共有 78,640 人出國工作，其中 51.6% 前往日本、35.4% 前往台灣、7.1% 前往韓國。</p>
+            <p>2024 年上半年，越南共有 78,640 人出國工作，其中 <b class="jp">51.6%</b> 前往日本、<b class="tw">35.4%</b> 前往台灣、7.1% 前往韓國。</p>
+            <div class="share-bar" role="img" aria-label="日本 51.6%、台灣 35.4%、韓國 7.1%、其他 5.9%">
+              <span class="sb-jp" style="--w: 51.6"></span>
+              <span class="sb-tw" style="--w: 35.4"></span>
+              <span class="sb-kr" style="--w: 7.1"></span>
+              <span class="sb-ot" style="--w: 5.9"></span>
+            </div>
+            <p class="share-legend"><span class="jp">日本</span><span class="tw">台灣</span><span>韓國</span><span>其他</span></p>
             <p>這是出境目的地的分布，無法看出是否有人從台灣轉往日本。</p>
           </div>
         </article>
@@ -163,13 +201,12 @@
     </section>
 
     <!-- ============================================================
-         ⑥ 結論｜Next Steps
+         ⑥ 結論｜Next Steps（深色章節）
          ============================================================ -->
-    <section class="block block--alt" id="conclusion">
+    <section class="block block--dark" id="conclusion">
       <div class="block-inner">
         <p class="label">結論</p>
-        <h2>所以呢？</h2>
-        <p class="takeaway">東南亞移工在日本人數更多、成長也更快，台灣正面臨爭取外籍勞動力的競爭。</p>
+        <p class="takeaway"><span class="phrase">東南亞移工在日本</span><span class="phrase">人數更多、</span><span class="phrase">成長也更快，</span><span class="phrase">台灣正面臨</span><span class="phrase">爭取外籍勞動力的競爭。</span></p>
         <!-- ✏️ 下一步的對象與行動，可依你的觀點修改 -->
         <ul class="next-steps">
           <li>
@@ -187,29 +224,35 @@
     <!-- ============================================================
          ⑦ 資料來源與方法
          ============================================================ -->
-    <section class="block" id="sources">
+    <section class="block block--sources" id="sources">
       <div class="block-inner sources">
         <p class="label">資料來源與方法</p>
 
-        <h3>資料來源</h3>
-        <ul>
-          <li>Q1、Q2 台灣：勞動部，2026，〈表 13-3 引進移工在臺人數－按國籍分〉，<a href="https://statdb.mol.gov.tw/html/year/year14/313030.pdf" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
-          <li>Q1、Q2 日本：厚生勞動省，2026，〈「外国人雇用状況」の届出状況表一覧（令和7年10月末時点）〉，<a href="https://www.mhlw.go.jp/stf/newpage_68794.html" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
-          <li>Q3：越南政府新聞網 VGP，2024-07-09，〈Viet Nam's labor exports see more opportunities〉，<a href="https://en.baochinhphu.vn/viet-nams-labor-exports-see-more-opportunities-111240709100037717.htm" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
-        </ul>
+        <div class="sources-grid">
+          <div>
+            <h3>資料來源</h3>
+            <ul>
+              <li>Q1、Q2 台灣：勞動部，2026，〈表 13-3 引進移工在臺人數－按國籍分〉，<a href="https://statdb.mol.gov.tw/html/year/year14/313030.pdf" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
+              <li>Q1、Q2 日本：厚生勞動省，2026，〈「外国人雇用状況」の届出状況表一覧（令和7年10月末時点）〉，<a href="https://www.mhlw.go.jp/stf/newpage_68794.html" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
+              <li>Q3：越南政府新聞網 VGP，2024-07-09，〈Viet Nam's labor exports see more opportunities〉，<a href="https://en.baochinhphu.vn/viet-nams-labor-exports-see-more-opportunities-111240709100037717.htm" target="_blank" rel="noopener">連結</a>。製作工具：Flourish</li>
+            </ul>
+          </div>
 
-        <h3>處理方式</h3>
-        <ul>
-          <li>台灣人數為有效聘僱許可移工，由產業移工與社福移工相加而成。</li>
-          <li>年增率 ＝ 2025 年人數 ÷ 2024 年人數 − 1，台灣與日本各自以本身前一年為基準計算。</li>
-          <li>Q3 地圖只呈現日本、台灣、韓國；其他目的地 4,625 人（5.9%）未列入。</li>
-        </ul>
+          <div>
+            <h3>處理方式</h3>
+            <ul>
+              <li>台灣人數為有效聘僱許可移工，由產業移工與社福移工相加而成。</li>
+              <li>年增率 ＝ 2025 年人數 ÷ 2024 年人數 − 1，台灣與日本各自以本身前一年為基準計算。</li>
+              <li>Q3 地圖只呈現日本、台灣、韓國；其他目的地 4,625 人（5.9%）未列入。</li>
+            </ul>
 
-        <h3>限制</h3>
-        <ul>
-          <li>台灣為各年年底的有效聘僱許可人數，日本為各年 10 月底的外國人雇用申報人數，統計時點與身分類別不同，兩地人數只能大致比較。</li>
-          <li>Q3 為單一年度半年的出境目的地分布，不代表長期趨勢，也無法看出移工在不同國家之間的流動。</li>
-        </ul>
+            <h3>限制</h3>
+            <ul>
+              <li>台灣為各年年底的有效聘僱許可人數，日本為各年 10 月底的外國人雇用申報人數，統計時點與身分類別不同，兩地人數只能大致比較。</li>
+              <li>Q3 為單一年度半年的出境目的地分布，不代表長期趨勢，也無法看出移工在不同國家之間的流動。</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
