@@ -2,6 +2,7 @@
 <!--
   ============================================================
   台灣與日本的東南亞移工｜捲動式資料敘事（Scrollytelling）
+  設計方向：A 封面海報
   ============================================================
   檔案結構：
     index.html      ← 本檔，內容都在這裡改
@@ -9,7 +10,7 @@
     js/main.js      ← 捲動切換圖表（一般不需要修改）
 
   頁面骨架：
-    ① Hero｜Hook：赴日 vs 赴台年增率
+    ① Hero｜粉紅＝日本、藍＝台灣，兩個色塊的寬度＝年增率比例
     ② 背景｜Setting
     ③ Q1 描述現況：年增率
     ④ Q2 比較差異：人數規模
@@ -17,7 +18,8 @@
     ⑥ 結論｜Next Steps
     ⑦ 資料來源與方法
 
-  配色規則：日本＝粉紅、台灣＝藍，和 Flourish 圖表一致。
+  配色規則：日本＝粉紅、台灣＝藍，和 Flourish 圖表一致；
+           Q2 的四國用黑（越南）與三種灰。
   ============================================================
 -->
 <html lang="zh-Hant-TW">
@@ -28,37 +30,38 @@
   <meta name="description" content="比較東南亞移工在台灣與日本的人數與成長速度：日本人數較多、成長也較快，越南移工過半選擇日本。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- ============================================================
-       ① Hero｜Hook：兩個年增率並排，長條長度就是數字比例
+       ① Hero：左邊粉紅（日本）、右邊藍（台灣），寬度比＝34.55 : 7.82
        ============================================================ -->
   <header class="hero">
-    <div class="masthead">
-      <span>視覺設計期末專題</span>
-      <span>資料敘事 · 2026</span>
+    <div class="hero-jp">
+      <div class="mast">
+        <span>視覺設計期末專題</span>
+        <span>台灣與日本的東南亞移工</span>
+      </div>
+
+      <h1 class="hero-title"><span>印尼移工赴日</span><span>一年增加三成以上，</span><span>赴台不到一成</span></h1>
+      <p class="hero-sub">同樣需要外籍勞動力，為什麼東南亞移工越來越往日本去？</p>
+
+      <div class="hero-big">
+        <p class="big-label">印尼移工赴日本　2024→2025 年增率</p>
+        <p class="num big-num">+34.55%</p>
+      </div>
     </div>
 
-    <div class="hero-body">
-      <p class="hero-kicker">台灣與日本的東南亞移工</p>
-      <h1 class="hero-title"><span>印尼移工赴日</span><span>一年增加三成以上，</span><span>赴台不到一成</span></h1>
-
-      <dl class="hero-compare" aria-label="印尼移工 2024→2025 年增率">
-        <div class="hc hc--jp">
-          <dt>赴日本</dt>
-          <dd><span class="hc-num">+34.55%</span><span class="hc-bar" style="--v: 1"></span></dd>
-        </div>
-        <div class="hc hc--tw">
-          <dt>赴台灣</dt>
-          <dd><span class="hc-num">+7.82%</span><span class="hc-bar" style="--v: 0.226"></span></dd>
-        </div>
-      </dl>
-
-      <p class="hero-sub">同樣需要外籍勞動力，為什麼東南亞移工越來越往日本去？</p>
-      <a class="scroll-cue" href="#setting">往下閱讀</a>
+    <div class="hero-tw">
+      <div class="mast mast--end"><span>2026</span></div>
+      <div class="tw-num">
+        <p class="tw-label">赴台灣</p>
+        <p class="num">+7.82%</p>
+        <p class="ratio">兩個色塊的大小，<br>就是 34.55 : 7.82</p>
+      </div>
+      <a class="scroll-cue" href="#setting">往下讀 ↓</a>
     </div>
   </header>
 
@@ -68,18 +71,18 @@
          ② 背景｜Setting
          ============================================================ -->
     <section class="block" id="setting">
-      <div class="block-inner block-inner--split">
-        <div class="block-head">
+      <div class="wrap split">
+        <div>
           <p class="label">背景</p>
-          <h2>台灣與日本，正在爭取同一群東南亞勞動力</h2>
+          <h2 class="h-xl"><span class="phrase">台灣與日本，</span><span class="phrase">正在爭取同一群</span><span class="phrase">東南亞勞動力</span></h2>
         </div>
-        <div class="block-body">
+        <div class="setting-body">
           <p class="lede">少子化與高齡化讓台灣和日本都依賴外籍勞動力，而兩地的移工主要都來自四個國家：</p>
           <ul class="countries" aria-label="本專題比較的四個國家">
-            <li style="--c: #f54e8b">越南</li>
-            <li style="--c: #9852d9">印尼</li>
-            <li style="--c: #2197ff">菲律賓</li>
-            <li style="--c: #135ae1">泰國</li>
+            <li style="--c: #111111">越南</li>
+            <li style="--c: #7d8594">印尼</li>
+            <li style="--c: #a3aab6">菲律賓</li>
+            <li style="--c: #c9ced6">泰國</li>
           </ul>
           <p>本專題比較這四國移工在 2024 與 2025 年的人數與成長速度，並以越南為例，看出國工作的人選擇了哪裡。</p>
         </div>
@@ -96,9 +99,9 @@
 
         <!-- 進度指示：可點擊跳轉 -->
         <nav class="progress" aria-label="故事進度">
-          <button class="progress-dot is-active" type="button" data-target="0"><span>01</span>現況</button>
-          <button class="progress-dot" type="button" data-target="1"><span>02</span>差異</button>
-          <button class="progress-dot" type="button" data-target="2"><span>03</span>去向</button>
+          <button class="progress-dot is-active" type="button" data-target="0"><span class="num">01</span>現況</button>
+          <button class="progress-dot" type="button" data-target="1"><span class="num">02</span>差異</button>
+          <button class="progress-dot" type="button" data-target="2"><span class="num">03</span>去向</button>
         </nav>
 
         <div class="graphic-stack">
@@ -122,7 +125,7 @@
           <!-- 圖表 Q2：受僱人數圖形圖（Flourish） -->
           <figure class="chart-slot" data-slot="1">
             <figcaption class="chart-kicker">2025 年移工人數，一點＝一萬人</figcaption>
-            <!-- 圖形圖較高，若下方被裁切，可把 3 / 4 改成 2 / 3 -->
+            <!-- 手機版圖形圖較高，若下方被裁切，可把 3 / 4 改成 2 / 3 -->
             <div class="chart-frame" style="--ratio: 3 / 4">
               <iframe
                 src="https://flo.uri.sh/visualisation/31045111/embed"
@@ -139,7 +142,7 @@
           <!-- 圖表 Q3：越南出境地圖（Flourish） -->
           <figure class="chart-slot" data-slot="2">
             <figcaption class="chart-kicker">2024 上半年越南出國工作目的地</figcaption>
-            <div class="chart-frame chart-frame--dark">
+            <div class="chart-frame">
               <iframe
                 src="https://flo.uri.sh/visualisation/31196313/embed"
                 title="Q3 圖表：2024 上半年越南出境工作目的地分布地圖"
@@ -161,9 +164,9 @@
         <!-- ③ Q1：年增率 -->
         <article class="step" data-step="0">
           <div class="step-card">
-            <p class="step-index">01 <span>描述現況</span></p>
-            <h2><span class="phrase">四國中有三國，</span><span class="phrase">在<em class="jp">日本</em>成長得比<em class="tw">台灣</em>快</span></h2>
-            <p>比較 2024 到 2025 年，東南亞四國移工在台灣與日本各自的年增率。差距最大的是印尼：在日本一年增加 <b class="jp">34.55%</b>，在台灣只增加 <b class="tw">7.82%</b>。</p>
+            <p class="step-index"><span class="num step-no">01</span><span class="step-tag">描述現況</span></p>
+            <h2><span class="phrase">四國中有三國，</span><span class="phrase">在日本成長得比台灣快</span></h2>
+            <p>比較 2024 到 2025 年，東南亞四國移工在台灣與日本各自的年增率。差距最大的是印尼：在日本一年增加 <mark class="hl-jp">34.55%</mark>，在台灣只增加 <mark class="hl-tw">7.82%</mark>。</p>
             <p>菲律賓是唯一的例外，在台灣成長 8.42%，比日本的 6.23% 快；泰國移工在台灣甚至減少了 2.64%。</p>
             <p class="transition">成長得快，代表人數也比較多嗎？</p>
           </div>
@@ -172,9 +175,9 @@
         <!-- ④ Q2：人數規模 -->
         <article class="step" data-step="1">
           <div class="step-card">
-            <p class="step-index">02 <span>比較差異</span></p>
-            <h2>日本的東南亞移工，比台灣多出約 37 萬人</h2>
-            <p>2025 年，四國移工在日本約 <b class="jp">113.6 萬人</b>，在台灣約 <b class="tw">76.6 萬人</b>。差距主要來自越南：在日本有 60.6 萬人，是台灣 23.3 萬人的 2.6 倍。</p>
+            <p class="step-index"><span class="num step-no">02</span><span class="step-tag">比較差異</span></p>
+            <h2><span class="phrase">日本的東南亞移工，</span><span class="phrase">比台灣多出約 37 萬人</span></h2>
+            <p>2025 年，四國移工在日本約 <mark class="hl-jp">113.6 萬人</mark>，在台灣約 <mark class="hl-tw">76.6 萬人</mark>。差距主要來自越南：在日本有 60.6 萬人，是台灣 23.3 萬人的 2.6 倍。</p>
             <p>不過印尼和泰國移工，反而是台灣比日本多。</p>
             <p class="transition">越南人出國工作時，又是怎麼選擇目的地的？</p>
           </div>
@@ -183,16 +186,16 @@
         <!-- ⑤ Q3：越南出境 -->
         <article class="step" data-step="2">
           <div class="step-card">
-            <p class="step-index">03 <span>趨勢或關係</span></p>
-            <h2>過半越南移工選擇日本，人數是赴台的 1.46 倍</h2>
-            <p>2024 年上半年，越南共有 78,640 人出國工作，其中 <b class="jp">51.6%</b> 前往日本、<b class="tw">35.4%</b> 前往台灣、7.1% 前往韓國。</p>
+            <p class="step-index"><span class="num step-no">03</span><span class="step-tag">趨勢或關係</span></p>
+            <h2><span class="phrase">過半越南移工選擇日本，</span><span class="phrase">人數是赴台的 1.46 倍</span></h2>
+            <p>2024 年上半年，越南共有 78,640 人出國工作，其中 <mark class="hl-jp">51.6%</mark> 前往日本、<mark class="hl-tw">35.4%</mark> 前往台灣、7.1% 前往韓國。</p>
             <div class="share-bar" role="img" aria-label="日本 51.6%、台灣 35.4%、韓國 7.1%、其他 5.9%">
               <span class="sb-jp" style="--w: 51.6"></span>
               <span class="sb-tw" style="--w: 35.4"></span>
               <span class="sb-kr" style="--w: 7.1"></span>
               <span class="sb-ot" style="--w: 5.9"></span>
             </div>
-            <p class="share-legend"><span class="jp">日本</span><span class="tw">台灣</span><span>韓國</span><span>其他</span></p>
+            <p class="share-legend"><span>日本</span><span>台灣</span><span>韓國</span><span>其他</span></p>
             <p>這是出境目的地的分布，無法看出是否有人從台灣轉往日本。</p>
           </div>
         </article>
@@ -201,12 +204,12 @@
     </section>
 
     <!-- ============================================================
-         ⑥ 結論｜Next Steps（深色章節）
+         ⑥ 結論｜Next Steps（黑色章節）
          ============================================================ -->
     <section class="block block--dark" id="conclusion">
-      <div class="block-inner">
+      <div class="wrap">
         <p class="label">結論</p>
-        <p class="takeaway"><span class="phrase">東南亞移工在日本</span><span class="phrase">人數更多、</span><span class="phrase">成長也更快，</span><span class="phrase">台灣正面臨</span><span class="phrase">爭取外籍勞動力的競爭。</span></p>
+        <p class="takeaway"><span class="phrase">東南亞移工在<mark class="hl-jp">日本</mark></span><span class="phrase">人數更多、成長也更快，</span><span class="phrase"><mark class="hl-tw">台灣</mark>正面臨</span><span class="phrase">爭取外籍勞動力的競爭。</span></p>
         <!-- ✏️ 下一步的對象與行動，可依你的觀點修改 -->
         <ul class="next-steps">
           <li>
@@ -224,8 +227,8 @@
     <!-- ============================================================
          ⑦ 資料來源與方法
          ============================================================ -->
-    <section class="block block--sources" id="sources">
-      <div class="block-inner sources">
+    <section class="block" id="sources">
+      <div class="wrap sources">
         <p class="label">資料來源與方法</p>
 
         <div class="sources-grid">
