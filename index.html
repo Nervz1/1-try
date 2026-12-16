@@ -65,6 +65,21 @@
     </div>
   </header>
 
+  <!-- ============================================================
+       過場影像帶：印尼地圖（呼應首頁 +34.55%）
+       ============================================================ -->
+  <section class="media-band" aria-label="印尼地圖影像">
+    <video class="band-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="images/indonesia.mp4" type="video/mp4">
+    </video>
+    <div class="band-text">
+      <p class="band-label">印尼</p>
+      <p class="num band-num">+34.55%</p>
+      <p class="band-sub"><span class="phrase">一年之間，</span><span class="phrase">赴日本工作的印尼移工</span><span class="phrase">增加了三分之一</span></p>
+    </div>
+    <p class="media-credit">影片：BALAJI RAJA KETHIRABALAN / Vecteezy</p>
+  </section>
+
   <main>
 
     <!-- ============================================================
@@ -75,6 +90,13 @@
         <div>
           <p class="label">背景</p>
           <h2 class="h-xl"><span class="phrase">台灣與日本，</span><span class="phrase">正在爭取同一群</span><span class="phrase">東南亞勞動力</span></h2>
+          <!-- 東協國旗影片：放在標題下方 -->
+          <figure class="setting-media">
+            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+              <source src="images/asean-flags.mp4" type="video/mp4">
+            </video>
+            <figcaption class="media-credit">影片：TokyoVisionary Room / Vecteezy</figcaption>
+          </figure>
         </div>
         <div class="setting-body">
           <p class="lede">少子化與高齡化讓台灣和日本都依賴外籍勞動力，而兩地的移工主要都來自四個國家：</p>
@@ -207,6 +229,10 @@
          ⑥ 結論｜Next Steps（黑色章節）
          ============================================================ -->
     <section class="block block--dark" id="conclusion">
+      <!-- 背景影片：河內街景，上面疊黑色遮罩 -->
+      <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="images/hanoi.mp4" type="video/mp4">
+      </video>
       <div class="wrap">
         <p class="label">結論</p>
         <p class="takeaway"><span class="phrase">東南亞移工在<mark class="hl-jp">日本</mark></span><span class="phrase">人數更多、成長也更快，</span><span class="phrase"><mark class="hl-tw">台灣</mark>正面臨</span><span class="phrase">爭取外籍勞動力的競爭。</span></p>
@@ -222,6 +248,7 @@
           </li>
         </ul>
       </div>
+      <p class="media-credit media-credit--dark">影片：Danil Rudenko / Vecteezy</p>
     </section>
 
     <!-- ============================================================
@@ -242,6 +269,13 @@
           </div>
 
           <div>
+            <h3>影像素材</h3>
+            <ul>
+              <li>印尼地圖：BALAJI RAJA KETHIRABALAN，<a href="https://www.vecteezy.com/video/40862105-indonesia-map-clouds-effect" target="_blank" rel="noopener">Vecteezy</a></li>
+              <li>東協國旗：TokyoVisionary Room，<a href="https://www.vecteezy.com/video/50486000-miniature-national-flags-of-asean-countries-on-the-city-street-in-ho-chi-minh-tiltshift" target="_blank" rel="noopener">Vecteezy</a></li>
+              <li>河內街景：Danil Rudenko，<a href="https://www.vecteezy.com/video/28840806-transport-traffic-by-roadside-cafe-in-hanoi-vietnam" target="_blank" rel="noopener">Vecteezy</a></li>
+            </ul>
+
             <h3>處理方式</h3>
             <ul>
               <li>台灣人數為有效聘僱許可移工，由產業移工與社福移工相加而成。</li>
@@ -266,5 +300,14 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // 使用者在系統裡開啟「減少動態效果」時，暫停所有影片
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('video').forEach(function (v) {
+        v.removeAttribute('autoplay');
+        v.pause();
+      });
+    }
+  </script>
 </body>
 </html>

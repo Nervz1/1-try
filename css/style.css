@@ -824,6 +824,150 @@ mark {
 }
 
 /* ============================================================
+   影片素材：黑白處理＋疊上主題色，和海報風格一致
+   ============================================================ */
+
+/* 共用：影片標示 */
+.media-credit {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  z-index: 2;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* 過場影像帶：滿版，黑白影片＋粉紅（日本）色調 */
+.media-band {
+  position: relative;
+  height: 70vh;
+  height: 70svh;
+  min-height: 360px;
+  overflow: hidden;
+  background: var(--ink);
+  border-top: var(--rule-thick);
+}
+
+.band-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+}
+
+/* 粉紅色疊色（multiply 讓影片保留明暗） */
+.media-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--jp);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+.band-text {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: clamp(32px, 6vh, 64px);
+  z-index: 1;
+  color: #fff;
+}
+
+.band-label {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  padding: 2px 10px;
+  background: var(--ink);
+}
+
+.band-num {
+  font-size: clamp(80px, 12vw, 200px);
+  margin-top: 12px !important;
+}
+
+.band-sub {
+  margin-top: 16px !important;
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 700;
+  max-width: 22em;
+}
+
+/* 背景區：標題下方的影片框，直角＋黑框 */
+.setting-media {
+  position: relative;
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: var(--rule);
+  background: var(--ink);
+}
+
+.setting-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.85) contrast(1.05);
+}
+
+/* 結論區：背景影片＋黑色遮罩 */
+.block--dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+/* 遮罩：上下較黑，確保白字清楚 */
+.block--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(17, 17, 17, 0.85), rgba(17, 17, 17, 0.6) 50%, rgba(17, 17, 17, 0.9));
+}
+
+.block--dark .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.media-credit--dark {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* 手機：影像帶矮一點 */
+@media (max-width: 767px) {
+  .media-band {
+    height: 55vh;
+    height: 55svh;
+    min-height: 300px;
+  }
+
+  .media-credit {
+    font-size: 10px;
+  }
+
+  /* 結論句：讓「人數更多、成長也更快，」等 11 字一行放得下 */
+  .takeaway {
+    font-size: min(32px, 7.4vw);
+  }
+}
+
+/* ============================================================
    尊重「減少動態效果」的系統設定
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
