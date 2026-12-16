@@ -124,117 +124,89 @@ mark {
 }
 
 /* ============================================================
-   ① Hero：兩個色塊，寬度＝年增率比例
+   ① Hero：粉紅在上、藍在下，高度＝年增率比例
+   文字照初版置中排列
    ============================================================ */
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
   display: grid;
-  grid-template-columns: minmax(0, 81.5fr) minmax(0, 18.5fr);
-  animation: split 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
+  grid-template-rows: minmax(0, 81.5fr) minmax(0, 18.5fr);
+  animation: split-v 1.3s cubic-bezier(0.7, 0, 0.2, 1) 0.15s both;
 }
 
 /* 打開頁面時，兩個色塊從各半推到真正的比例 */
-@keyframes split {
-  from { grid-template-columns: minmax(0, 50fr) minmax(0, 50fr); }
+@keyframes split-v {
+  from { grid-template-rows: minmax(0, 50fr) minmax(0, 50fr); }
 }
 
 .hero-jp,
 .hero-tw {
   display: flex;
   flex-direction: column;
-  padding: 32px var(--pad) 44px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   min-width: 0;
   overflow: hidden;
 }
 
 .hero-jp {
   background: var(--jp);
+  color: var(--ink);
+  padding: 40px var(--pad);
 }
 
+/* 藍色條：標籤、數字、說明排成一行 */
 .hero-tw {
   background: var(--tw);
   color: #fff;
-  padding-left: clamp(16px, 1.9vw, 24px);
-  padding-right: clamp(16px, 1.9vw, 24px);
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 12px var(--pad);
 }
 
-.mast {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  font-size: 14px;
+.hero-kicker {
+  font-size: 15px;
   font-weight: 900;
-  letter-spacing: 0.12em;
-  padding-bottom: 14px;
-  border-bottom: var(--rule);
+  letter-spacing: 0.08em;
 }
 
-.mast--end {
-  justify-content: flex-end;
-  border-color: #fff;
+.hero .hero-number {
+  margin-top: clamp(16px, 3vh, 32px);
+  font-size: clamp(88px, min(12vw, 19vh), 200px);
 }
 
-.hero-title {
-  margin-top: clamp(40px, 7vh, 72px);
-  font-size: clamp(40px, 5.6vw, 80px);
-  line-height: 1.12;
-}
-
-.hero-title span {
-  display: block;
+.hero .hero-title {
+  margin-top: clamp(20px, 3.5vh, 40px);
+  font-size: clamp(30px, 3.4vw, 52px);
+  line-height: 1.3;
 }
 
 .hero-sub {
-  margin-top: 20px;
-  max-width: 26em;
-  font-size: clamp(17px, 1.5vw, 20px);
+  margin-top: 16px;
+  font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 700;
 }
 
-.hero-big {
-  margin-top: auto;
-  padding-top: 40px;
-}
-
-.big-label {
-  font-size: clamp(15px, 1.6vw, 20px);
+.scroll-cue {
+  margin-top: clamp(24px, 5vh, 48px);
+  font-size: 15px;
   font-weight: 900;
-  margin-bottom: 28px;
-}
-
-.big-num {
-  font-size: clamp(120px, 19vw, 340px);
-}
-
-.tw-num {
-  margin-top: auto;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .tw-label {
   font-size: clamp(15px, 1.6vw, 20px);
   font-weight: 900;
-  margin-bottom: 14px;
 }
 
-.tw-num .num {
-  font-size: clamp(36px, 4.6vw, 82px);
-}
-
-.ratio {
-  margin-top: 18px !important;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.6;
-}
-
-.scroll-cue {
-  margin-top: 28px;
-  padding-top: 12px;
-  border-top: 3px solid #fff;
-  font-size: 15px;
-  font-weight: 900;
-  text-decoration: none;
+.hero .tw-number {
+  margin-top: 0;
+  font-size: clamp(44px, min(5vw, 8vh), 80px);
 }
 
 /* ============================================================
@@ -295,6 +267,54 @@ mark {
   height: 18px;
   border-radius: 50%;
   background: var(--c);
+}
+
+/* 顏色說明：日本＝粉紅、台灣＝藍（和首屏色塊一致） */
+.color-key {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: var(--rule);
+}
+
+.color-key-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.color-key-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.color-key-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border: var(--rule);
+}
+
+.key-jp {
+  background: var(--jp);
+  color: var(--ink);
+}
+
+.key-tw {
+  background: var(--tw);
+  color: #fff;
+}
+
+.key-name {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.key-note {
+  font-size: 13px;
+  font-weight: 700;
 }
 
 /* 結論：黑色章節 */
@@ -660,85 +680,44 @@ mark {
     font-size: 16px;
   }
 
-  /* 首屏改成上下：粉紅在上、藍在下，高度比仍是 34.55 : 7.82 */
-  .hero {
-    height: 100vh;
-    height: 100svh;
-    min-height: 640px;
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 81.5fr) minmax(0, 18.5fr);
-    animation-name: split-v;
-  }
-
-  @keyframes split-v {
-    from { grid-template-rows: minmax(0, 50fr) minmax(0, 50fr); }
-  }
-
   .hero-jp {
-    padding: 20px 20px 24px;
+    padding: 24px 20px;
   }
 
-  .mast {
+  .hero-kicker {
     font-size: 12px;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
   }
 
-  .hero-title {
-    margin-top: 28px;
-    font-size: clamp(30px, 8.6vw, 40px);
+  .hero .hero-number {
+    font-size: 24vw;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(26px, 7.4vw, 34px);
   }
 
   .hero-sub {
     font-size: 15px;
-    margin-top: 14px;
-  }
-
-  .hero-big {
-    padding-top: 16px;
-  }
-
-  .big-label {
-    font-size: 13px;
-    margin-bottom: 14px;
-  }
-
-  .big-num {
-    font-size: 24vw;
-  }
-
-  .hero-tw {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    padding: 12px 20px;
-  }
-
-  .hero-tw .mast,
-  .hero-tw .ratio {
-    display: none;
-  }
-
-  .tw-num {
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .tw-label {
-    margin: 0;
-    font-size: 14px;
-  }
-
-  .tw-num .num {
-    font-size: 44px;
   }
 
   .scroll-cue {
-    margin: 0;
-    padding: 0;
-    border: 0;
+    margin-top: 28px;
     font-size: 14px;
+  }
+
+  .hero-tw {
+    gap: 12px;
+    padding: 12px 20px;
+  }
+
+  .tw-label {
+    font-size: 14px;
+  }
+
+  .hero .tw-number {
+    margin-top: 0;
+    font-size: 44px;
   }
 
   .countries li {

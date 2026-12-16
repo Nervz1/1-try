@@ -39,29 +39,19 @@
        ① Hero：左邊粉紅（日本）、右邊藍（台灣），寬度比＝34.55 : 7.82
        ============================================================ -->
   <header class="hero">
+    <!-- 粉紅色塊（日本）：文字照初版置中排列 -->
     <div class="hero-jp">
-      <div class="mast">
-        <span>視覺設計期末專題</span>
-        <span>台灣與日本的東南亞移工</span>
-      </div>
-
-      <h1 class="hero-title"><span>印尼移工赴日</span><span>一年增加三成以上，</span><span>赴台不到一成</span></h1>
+      <p class="hero-kicker">視覺設計期末專題｜台灣與日本的東南亞移工</p>
+      <p class="num hero-number">+34.55%</p>
+      <h1 class="hero-title"><span class="phrase">印尼移工赴日</span><span class="phrase">一年增加三成以上，</span><span class="phrase">赴台不到一成</span></h1>
       <p class="hero-sub">同樣需要外籍勞動力，為什麼東南亞移工越來越往日本去？</p>
-
-      <div class="hero-big">
-        <p class="big-label">印尼移工赴日本　2024→2025 年增率</p>
-        <p class="num big-num">+34.55%</p>
-      </div>
+      <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
     </div>
 
+    <!-- 藍色條（台灣）：高度比例＝34.55 : 7.82 -->
     <div class="hero-tw">
-      <div class="mast mast--end"><span>2026</span></div>
-      <div class="tw-num">
-        <p class="tw-label">赴台灣</p>
-        <p class="num">+7.82%</p>
-        <p class="ratio">兩個色塊的大小，<br>就是 34.55 : 7.82</p>
-      </div>
-      <a class="scroll-cue" href="#setting">往下讀 ↓</a>
+      <p class="tw-label">赴台灣</p>
+      <p class="num tw-number">+7.82%</p>
     </div>
   </header>
 
@@ -69,7 +59,7 @@
        過場影像帶：印尼地圖（呼應首頁 +34.55%）
        ============================================================ -->
   <section class="media-band" aria-label="印尼地圖影像">
-    <video class="band-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <video class="band-video" poster="images/indonesia.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
       <source src="images/indonesia.mp4" type="video/mp4">
     </video>
     <div class="band-text">
@@ -92,7 +82,7 @@
           <h2 class="h-xl"><span class="phrase">台灣與日本，</span><span class="phrase">正在爭取同一群</span><span class="phrase">東南亞勞動力</span></h2>
           <!-- 東協國旗影片：放在標題下方 -->
           <figure class="setting-media">
-            <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <video class="lazy-video" poster="images/asean-flags.jpg" muted loop playsinline preload="none" aria-hidden="true">
               <source src="images/asean-flags.mp4" type="video/mp4">
             </video>
             <figcaption class="media-credit">影片：TokyoVisionary Room / Vecteezy</figcaption>
@@ -107,6 +97,15 @@
             <li style="--c: #c9ced6">泰國</li>
           </ul>
           <p>本專題比較這四國移工在 2024 與 2025 年的人數與成長速度，並以越南為例，看出國工作的人選擇了哪裡。</p>
+
+          <!-- 顏色說明：之後的圖表與文字都用這兩個顏色代表兩地 -->
+          <div class="color-key">
+            <p class="color-key-title">接下來的圖表與文字，都用這兩個顏色代表兩地：</p>
+            <ul class="color-key-list">
+              <li class="key-jp"><span class="key-name">日本</span><span class="key-note">粉紅</span></li>
+              <li class="key-tw"><span class="key-name">台灣</span><span class="key-note">藍</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -230,7 +229,7 @@
          ============================================================ -->
     <section class="block block--dark" id="conclusion">
       <!-- 背景影片：河內街景，上面疊黑色遮罩 -->
-      <video class="bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <video class="bg-video lazy-video" poster="images/hanoi.jpg" muted loop playsinline preload="none" aria-hidden="true">
         <source src="images/hanoi.mp4" type="video/mp4">
       </video>
       <div class="wrap">
@@ -301,13 +300,46 @@
 
   <script src="js/main.js"></script>
   <script>
-    // 使用者在系統裡開啟「減少動態效果」時，暫停所有影片
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('video').forEach(function (v) {
-        v.removeAttribute('autoplay');
-        v.pause();
-      });
-    }
+    // 影片載入：第一支（印尼）一開頁就載；
+    // 後面兩支等快捲到時才開始下載，避免三支同時搶網路。
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 使用者開啟「減少動態效果」時，影片不自動播放
+      if (reduce) {
+        document.querySelectorAll('video').forEach(function (v) {
+          v.removeAttribute('autoplay');
+          v.pause();
+        });
+      }
+
+      var lazy = document.querySelectorAll('.lazy-video');
+
+      function start(v) {
+        v.preload = 'auto';
+        v.load();
+        if (!reduce) {
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+      }
+
+      if (!('IntersectionObserver' in window)) {
+        lazy.forEach(start);
+        return;
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            start(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '800px 0px' });
+
+      lazy.forEach(function (v) { io.observe(v); });
+    })();
   </script>
 </body>
 </html>
